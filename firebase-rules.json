@@ -53,9 +53,9 @@
         ".read": "auth != null && root.child('owners').child($t).val() === auth.uid",
         ".write": "auth != null && root.child('owners').child($t).val() === auth.uid",
         "$s": {
-          ".read": "auth != null && (!data.exists() || data.child('u').val() === auth.uid || data.child('on').val() !== true)",
+          ".read": "auth != null && (!data.exists() || data.child('u').val() === auth.uid || data.child('on').val() !== true || (data.child('hb').exists() && data.child('hb').val() < now - 120000))",
           "u": {
-            ".write": "auth != null && newData.val() === auth.uid && (!data.exists() || data.val() === auth.uid || data.parent().child('on').val() !== true)"
+            ".write": "auth != null && newData.val() === auth.uid && (!data.exists() || data.val() === auth.uid || data.parent().child('on').val() !== true || (data.parent().child('hb').exists() && data.parent().child('hb').val() < now - 120000))"
           },
           "n": {
             ".write": "auth != null && data.parent().child('u').val() === auth.uid"
@@ -155,6 +155,10 @@
           "vr": {
             ".write": "auth != null && data.parent().child('u').val() === auth.uid",
             ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "hb": {
+            ".write": "auth != null && data.parent().child('u').val() === auth.uid",
+            ".validate": "newData.isNumber() && newData.val() <= now"
           }
         }
       }
