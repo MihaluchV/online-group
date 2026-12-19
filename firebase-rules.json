@@ -255,6 +255,145 @@
           ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'password' && root.child('hub').child('owner').val() === auth.uid"
         }
       }
+    },
+    "tests": {
+      "defs": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'password'",
+          ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'password'"
+        }
+      },
+      "my": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'password'",
+          ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'password'"
+        }
+      },
+      "codes": {
+        "$c": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.token.firebase.sign_in_provider === 'password' && (data.exists() ? data.child('o').val() === auth.uid : newData.child('o').val() === auth.uid)",
+          ".validate": "!newData.exists() || (newData.hasChildren(['s','o']) && $c.matches(/^[A-Z0-9]{6}$/))"
+        }
+      },
+      "sessions": {
+        "$sid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.token.firebase.sign_in_provider === 'password' && (data.exists() ? data.child('o').val() === auth.uid : newData.child('o').val() === auth.uid)"
+        }
+      },
+      "skeys": {
+        "$sid": {
+          ".read": "auth != null && data.child('o').val() === auth.uid",
+          ".write": "auth != null && auth.token.firebase.sign_in_provider === 'password' && (data.exists() ? data.child('o').val() === auth.uid : newData.child('o').val() === auth.uid)"
+        }
+      },
+      "claims": {
+        "$sid": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          "$sk": {
+            ".write": "auth != null && newData.val() === auth.uid && (data.val() === auth.uid || (!data.exists() && root.child('tests/sessions/'+$sid).exists() && root.child('tests/sessions/'+$sid).child('state').val() !== 'done'))",
+            ".validate": "!newData.exists() || newData.isString()"
+          }
+        }
+      },
+      "att": {
+        "$sid": {
+          ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            "$n": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('st').val() === 'wait' && root.child('tests/sessions/'+$sid).exists() && root.child('tests/sessions/'+$sid).child('state').val() !== 'done' && root.child('tests/claims/'+$sid+'/'+newData.child('sk').val()).val() === auth.uid && ($n === '1' || root.child('tests/ctl/'+$sid+'/'+$uid+'/allow/'+$n).val() === true)",
+              ".validate": "newData.hasChildren(['sk','n','st'])",
+              "ans": {
+                "$q": {
+                  ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('st').val() === 'run' && data.parent().parent().child('lk').val() !== true && root.child('tests/ctl/'+$sid+'/'+$uid+'/lock').val() !== true && root.child('tests/sessions/'+$sid).child('state').val() === 'run' && (root.child('tests/sessions/'+$sid).child('endAt').val() === 0 || !root.child('tests/sessions/'+$sid).child('endAt').exists() || now < root.child('tests/sessions/'+$sid).child('endAt').val() + (root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').exists() ? root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').val() : 0) + 30000)",
+                  ".validate": "!newData.exists() || (root.child('tests/sessions/'+$sid).child('qs/'+$q).exists() && newData.hasChildren(['v']))"
+                }
+              },
+              "st": {
+                ".write": "auth != null && auth.uid === $uid && ((data.val() === 'wait' && newData.val() === 'run' && root.child('tests/sessions/'+$sid).child('state').val() === 'run') || ((data.val() === 'run' || data.val() === 'wait') && newData.val() === 'done'))"
+              },
+              "sub": {
+                ".write": "auth != null && auth.uid === $uid"
+              },
+              "why": {
+                ".write": "auth != null && auth.uid === $uid",
+                ".validate": "newData.isString() && newData.val().length < 20"
+              },
+              "cur": {
+                ".write": "auth != null && auth.uid === $uid",
+                ".validate": "newData.isNumber()"
+              },
+              "fl": {
+                ".write": "auth != null && auth.uid === $uid"
+              },
+              "hb": {
+                ".write": "auth != null && auth.uid === $uid"
+              },
+              "on": {
+                ".write": "auth != null && auth.uid === $uid"
+              },
+              "dev": {
+                ".write": "auth != null && auth.uid === $uid"
+              },
+              "fo": {
+                ".write": "auth != null && auth.uid === $uid"
+              },
+              "fx": {
+                "$i": {
+                  ".write": "auth != null && auth.uid === $uid && !data.exists()",
+                  ".validate": "newData.hasChildren(['a','b'])"
+                }
+              },
+              "lk": {
+                ".write": "auth != null && auth.uid === $uid && newData.val() === true"
+              },
+              "note": {
+                ".validate": "newData.isString() && newData.val().length <= 80"
+              },
+              "ln": {
+                ".validate": "newData.isString() && newData.val().length <= 60"
+              },
+              "fn": {
+                ".validate": "newData.isString() && newData.val().length <= 60"
+              }
+            }
+          }
+        }
+      },
+      "ctl": {
+        "$sid": {
+          ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid"
+          }
+        }
+      },
+      "res": {
+        "$sid": {
+          ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid"
+        }
+      },
+      "man": {
+        "$sid": {
+          ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid"
+        }
+      },
+      "fb": {
+        "$sid": {
+          ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid"
+          }
+        }
+      }
     }
   }
 }
