@@ -305,7 +305,7 @@
           ".read": "auth != null",
           ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
           "$sk": {
-            ".write": "auth != null && newData.val() === auth.uid && (data.val() === auth.uid || (!data.exists() && root.child('tests/sessions/'+$sid).exists() && root.child('tests/sessions/'+$sid).child('state').val() !== 'done'))",
+            ".write": "auth != null && newData.val() === auth.uid && (data.val() === auth.uid || (!data.exists() && root.child('tests/sessions/'+$sid).exists() && root.child('tests/sessions/'+$sid).child('state').val() !== 'done' && (root.child('tests/sessions/'+$sid).child('set/pin').val() !== true || root.child('tests/pinp/'+$sid+'/'+auth.uid).child('k').val() === $sk)))",
             ".validate": "!newData.exists() || newData.isString()"
           }
         }
@@ -315,65 +315,65 @@
           ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
           ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
           "$uid": {
-            ".read": "auth != null && auth.uid === $uid",
+            ".read": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)",
             "$n": {
-              ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('tests/sessions/'+$sid).exists() && root.child('tests/sessions/'+$sid).child('state').val() !== 'done' && root.child('tests/claims/'+$sid+'/'+newData.child('sk').val()).val() === auth.uid && ($n === '1' || root.child('tests/ctl/'+$sid+'/'+$uid+'/allow/'+$n).val() === true || ($n === '2' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 2 && data.parent().child('1/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('1/sub').isNumber() || now >= data.parent().child('1/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '3' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 3 && data.parent().child('2/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('2/sub').isNumber() || now >= data.parent().child('2/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '4' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 4 && data.parent().child('3/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('3/sub').isNumber() || now >= data.parent().child('3/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '5' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 5 && data.parent().child('4/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('4/sub').isNumber() || now >= data.parent().child('4/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '6' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 6 && data.parent().child('5/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('5/sub').isNumber() || now >= data.parent().child('5/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '7' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 7 && data.parent().child('6/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('6/sub').isNumber() || now >= data.parent().child('6/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '8' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 8 && data.parent().child('7/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('7/sub').isNumber() || now >= data.parent().child('7/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '9' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 9 && data.parent().child('8/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('8/sub').isNumber() || now >= data.parent().child('8/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '10' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 10 && data.parent().child('9/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('9/sub').isNumber() || now >= data.parent().child('9/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val()))) && ((root.child('tests/sessions/'+$sid).child('mode').val() !== 'window' && newData.child('st').val() === 'wait') || (root.child('tests/sessions/'+$sid).child('mode').val() === 'window' && newData.child('st').val() === 'run' && newData.child('t0').val() === now && (!root.child('tests/sessions/'+$sid).child('opensAt').exists() || now >= root.child('tests/sessions/'+$sid).child('opensAt').val()) && (!root.child('tests/sessions/'+$sid).child('closesAt').exists() || root.child('tests/sessions/'+$sid).child('closesAt').val() === 0 || now < root.child('tests/sessions/'+$sid).child('closesAt').val())))",
+              ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid) && !data.exists() && root.child('tests/sessions/'+$sid).exists() && root.child('tests/sessions/'+$sid).child('state').val() !== 'done' && root.child('tests/claims/'+$sid+'/'+newData.child('sk').val()).val() === $uid && ($n === '1' || root.child('tests/ctl/'+$sid+'/'+$uid+'/allow/'+$n).val() === true || ($n === '2' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 2 && data.parent().child('1/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('1/sub').isNumber() || now >= data.parent().child('1/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '3' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 3 && data.parent().child('2/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('2/sub').isNumber() || now >= data.parent().child('2/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '4' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 4 && data.parent().child('3/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('3/sub').isNumber() || now >= data.parent().child('3/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '5' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 5 && data.parent().child('4/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('4/sub').isNumber() || now >= data.parent().child('4/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '6' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 6 && data.parent().child('5/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('5/sub').isNumber() || now >= data.parent().child('5/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '7' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 7 && data.parent().child('6/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('6/sub').isNumber() || now >= data.parent().child('6/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '8' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 8 && data.parent().child('7/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('7/sub').isNumber() || now >= data.parent().child('7/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '9' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 9 && data.parent().child('8/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('8/sub').isNumber() || now >= data.parent().child('8/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val())) || ($n === '10' && root.child('tests/sessions/'+$sid).child('set/att').isNumber() && root.child('tests/sessions/'+$sid).child('set/att').val() >= 10 && data.parent().child('9/st').val() === 'done' && (!root.child('tests/sessions/'+$sid).child('set/gap').isNumber() || !data.parent().child('9/sub').isNumber() || now >= data.parent().child('9/sub').val() + root.child('tests/sessions/'+$sid).child('set/gap').val()))) && ((root.child('tests/sessions/'+$sid).child('mode').val() !== 'window' && newData.child('st').val() === 'wait') || (root.child('tests/sessions/'+$sid).child('mode').val() === 'window' && newData.child('st').val() === 'run' && newData.child('t0').val() === now && (!root.child('tests/sessions/'+$sid).child('opensAt').exists() || now >= root.child('tests/sessions/'+$sid).child('opensAt').val()) && (!root.child('tests/sessions/'+$sid).child('closesAt').exists() || root.child('tests/sessions/'+$sid).child('closesAt').val() === 0 || now < root.child('tests/sessions/'+$sid).child('closesAt').val())))",
               ".validate": "newData.hasChildren(['sk','n','st'])",
               "ans": {
                 "$q": {
-                  ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('st').val() === 'run' && data.parent().parent().child('lk').val() !== true && root.child('tests/ctl/'+$sid+'/'+$uid+'/lock').val() !== true && root.child('tests/sessions/'+$sid).child('state').val() === 'run' && ((root.child('tests/sessions/'+$sid).child('mode').val() === 'window' && ((!root.child('tests/sessions/'+$sid).child('set/limit').exists() || root.child('tests/sessions/'+$sid).child('set/limit').val() === 0 || (now < data.parent().parent().child('t0').val() + root.child('tests/sessions/'+$sid).child('set/limit').val() * 1000 + 30000 || (root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').isNumber() && now < data.parent().parent().child('t0').val() + root.child('tests/sessions/'+$sid).child('set/limit').val() * 1000 + root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').val() + 30000))) && (!root.child('tests/sessions/'+$sid).child('closesAt').exists() || root.child('tests/sessions/'+$sid).child('closesAt').val() === 0 || (now < root.child('tests/sessions/'+$sid).child('closesAt').val() + 30000 || (root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').isNumber() && now < root.child('tests/sessions/'+$sid).child('closesAt').val() + root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').val() + 30000))))) || (root.child('tests/sessions/'+$sid).child('mode').val() !== 'window' && (!root.child('tests/sessions/'+$sid).child('endAt').exists() || root.child('tests/sessions/'+$sid).child('endAt').val() === 0 || (now < root.child('tests/sessions/'+$sid).child('endAt').val() + 30000 || (root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').isNumber() && now < root.child('tests/sessions/'+$sid).child('endAt').val() + root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').val() + 30000)))))",
+                  ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid) && data.parent().parent().child('st').val() === 'run' && data.parent().parent().child('lk').val() !== true && root.child('tests/ctl/'+$sid+'/'+$uid+'/lock').val() !== true && root.child('tests/sessions/'+$sid).child('state').val() === 'run' && ((root.child('tests/sessions/'+$sid).child('mode').val() === 'window' && ((!root.child('tests/sessions/'+$sid).child('set/limit').exists() || root.child('tests/sessions/'+$sid).child('set/limit').val() === 0 || (now < data.parent().parent().child('t0').val() + root.child('tests/sessions/'+$sid).child('set/limit').val() * 1000 + 30000 || (root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').isNumber() && now < data.parent().parent().child('t0').val() + root.child('tests/sessions/'+$sid).child('set/limit').val() * 1000 + root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').val() + 30000))) && (!root.child('tests/sessions/'+$sid).child('closesAt').exists() || root.child('tests/sessions/'+$sid).child('closesAt').val() === 0 || (now < root.child('tests/sessions/'+$sid).child('closesAt').val() + 30000 || (root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').isNumber() && now < root.child('tests/sessions/'+$sid).child('closesAt').val() + root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').val() + 30000))))) || (root.child('tests/sessions/'+$sid).child('mode').val() !== 'window' && (!root.child('tests/sessions/'+$sid).child('endAt').exists() || root.child('tests/sessions/'+$sid).child('endAt').val() === 0 || (now < root.child('tests/sessions/'+$sid).child('endAt').val() + 30000 || (root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').isNumber() && now < root.child('tests/sessions/'+$sid).child('endAt').val() + root.child('tests/ctl/'+$sid+'/'+$uid+'/extra').val() + 30000)))))",
                   ".validate": "!newData.exists() || (root.child('tests/sessions/'+$sid).child('qs/'+$q).exists() && newData.hasChildren(['v']))"
                 }
               },
               "st": {
-                ".write": "auth != null && auth.uid === $uid && ((data.val() === 'wait' && newData.val() === 'run' && root.child('tests/sessions/'+$sid).child('state').val() === 'run') || ((data.val() === 'run' || data.val() === 'wait') && newData.val() === 'done'))"
+                ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid) && ((data.val() === 'wait' && newData.val() === 'run' && root.child('tests/sessions/'+$sid).child('state').val() === 'run') || ((data.val() === 'run' || data.val() === 'wait') && newData.val() === 'done'))"
               },
               "tq": {
                 "$q": {
-                  ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('st').val() !== 'done'",
+                  ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid) && data.parent().parent().child('st').val() !== 'done'",
                   ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400"
                 }
               },
               "nv": {
                 "$i": {
-                  ".write": "auth != null && auth.uid === $uid && !data.exists() && data.parent().parent().child('st').val() !== 'done'",
+                  ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid) && !data.exists() && data.parent().parent().child('st').val() !== 'done'",
                   ".validate": "newData.hasChildren(['q','a']) && newData.child('a').val() === now && newData.child('q').isNumber()"
                 }
               },
               "sub": {
-                ".write": "auth != null && auth.uid === $uid"
+                ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)"
               },
               "why": {
-                ".write": "auth != null && auth.uid === $uid",
+                ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)",
                 ".validate": "newData.isString() && newData.val().length < 20"
               },
               "cur": {
-                ".write": "auth != null && auth.uid === $uid",
+                ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)",
                 ".validate": "newData.isNumber()"
               },
               "fl": {
-                ".write": "auth != null && auth.uid === $uid"
+                ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)"
               },
               "hb": {
-                ".write": "auth != null && auth.uid === $uid"
+                ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)"
               },
               "on": {
-                ".write": "auth != null && auth.uid === $uid"
+                ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)"
               },
               "dev": {
-                ".write": "auth != null && auth.uid === $uid"
+                ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)"
               },
               "fo": {
-                ".write": "auth != null && auth.uid === $uid"
+                ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)"
               },
               "fx": {
                 "$i": {
-                  ".write": "auth != null && auth.uid === $uid && !data.exists()",
+                  ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid) && !data.exists()",
                   ".validate": "newData.hasChildren(['a','b'])"
                 }
               },
               "lk": {
-                ".write": "auth != null && auth.uid === $uid && newData.val() === true"
+                ".write": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid) && newData.val() === true"
               },
               "note": {
                 ".validate": "newData.isString() && newData.val().length <= 80"
@@ -388,12 +388,54 @@
           }
         }
       },
+      "pins": {
+        "$o": {
+          ".read": "auth != null && auth.uid === $o && auth.token.firebase.sign_in_provider === 'password'",
+          ".write": "auth != null && auth.uid === $o && auth.token.firebase.sign_in_provider === 'password'",
+          "$c": {
+            "$k": {
+              ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}$/)"
+            }
+          }
+        }
+      },
+      "pinp": {
+        "$sid": {
+          ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && root.child('tests/sessions/'+$sid).exists()",
+            ".validate": "newData.hasChildren(['k','c','p']) && newData.child('k').isString() && newData.child('p').isString() && ((newData.child('c').val() === root.child('tests/sessions/'+$sid).child('cls').val() && !newData.child('k').val().beginsWith('g_')) || (newData.child('c').val() === '_g' && newData.child('k').val().beginsWith('g_'))) && newData.child('p').val() === root.child('tests/pins/'+root.child('tests/sessions/'+$sid).child('o').val()+'/'+newData.child('c').val()+'/'+newData.child('k').val()).val()"
+          }
+        }
+      },
+      "alias": {
+        "$sid": {
+          ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('tests/pinp/'+$sid+'/'+auth.uid).exists() && newData.child('u').val() === root.child('tests/claims/'+$sid+'/'+root.child('tests/pinp/'+$sid+'/'+auth.uid).child('k').val()).val() && newData.child('u').val() !== auth.uid",
+            ".validate": "newData.hasChildren(['u','at']) && newData.child('u').isString() && newData.child('at').val() === now"
+          }
+        }
+      },
+      "arch": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'password'",
+          ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'password'"
+        }
+      },
+      "meta": {
+        ".read": "auth != null && auth.token.firebase.sign_in_provider === 'password'"
+      },
       "ctl": {
         "$sid": {
           ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
           ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
           "$uid": {
-            ".read": "auth != null && auth.uid === $uid"
+            ".read": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)"
           }
         }
       },
@@ -414,7 +456,7 @@
           ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
           ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
           "$uid": {
-            ".read": "auth != null && auth.uid === $uid && (root.child('tests/sessions/'+$sid).child('set/when').val() !== 'close' || !root.child('tests/sessions/'+$sid).child('closesAt').exists() || root.child('tests/sessions/'+$sid).child('closesAt').val() === 0 || now > root.child('tests/sessions/'+$sid).child('closesAt').val()) && (root.child('tests/sessions/'+$sid).child('set/when').val() !== 'pub' || root.child('tests/sessions/'+$sid).child('pub').val() === true)"
+            ".read": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid) && (root.child('tests/sessions/'+$sid).child('set/when').val() !== 'close' || !root.child('tests/sessions/'+$sid).child('closesAt').exists() || root.child('tests/sessions/'+$sid).child('closesAt').val() === 0 || now > root.child('tests/sessions/'+$sid).child('closesAt').val()) && (root.child('tests/sessions/'+$sid).child('set/when').val() !== 'pub' || root.child('tests/sessions/'+$sid).child('pub').val() === true)"
           }
         }
       },
@@ -423,7 +465,7 @@
           ".read": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
           ".write": "auth != null && root.child('tests/sessions/'+$sid).child('o').val() === auth.uid",
           "$uid": {
-            ".read": "auth != null && auth.uid === $uid"
+            ".read": "auth != null && (auth.uid === $uid || root.child('tests/alias/'+$sid+'/'+auth.uid+'/u').val() === $uid)"
           }
         }
       }
